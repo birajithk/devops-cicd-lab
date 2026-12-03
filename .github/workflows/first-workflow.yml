@@ -23,3 +23,15 @@ jobs:
         run: ls -la
       - name: display contents
         run: cat README.md
+  
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: build application
+        run: echo "Building application"
+
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: publish application
+        run: echo "Publishing application"
