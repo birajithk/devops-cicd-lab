@@ -1,0 +1,41 @@
+name: First CI Workflow
+
+on:
+  push:
+    branches: main
+  pull_request: 
+    branches: main
+
+jobs:
+  environment-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout action
+        uses: actions/checkout@v6
+      - name: print welcome message
+        run: echo "Hello GitHub Actions"
+      - name: Display the current user
+        run: whoami
+      - name: Display the operating system
+        run: uname -a
+      - name: Display the current working directory
+        run: pwd
+      - name: 	List files in the working directory
+        run: ls -la
+      - name: display contents
+        run: cat README.md
+  
+  build:
+    needs: environment-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: build application
+        run: echo "Building application"
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: publish application
+        run: echo "Publishing application"
