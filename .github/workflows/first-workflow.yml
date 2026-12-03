@@ -20,4 +20,4 @@ jobs:
       - name: 	List files in the working directory
         run: ls -la
       - name: display contents
-        run: cat README.MD
+        run: cat README.md
