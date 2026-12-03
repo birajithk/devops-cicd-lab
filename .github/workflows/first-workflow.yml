@@ -12,10 +12,14 @@ jobs:
     steps:
       - name: checkout action
         uses: actions/checkout@v6
+      - name: python setup
+        uses: actions/setup-python@v6
       - name: display python version
-        run: python3 --version
+        run: python --version
+      - name: install dependencies
+        run: python -m pip install -r requirements-dev.txt
       - name: python tests
-        run: python3 -m unittest discover -s tests -v
+        run: python -m pytest -v
   
   build:
     needs: environment-check
