@@ -7,6 +7,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: checkout action
+        uses: actions/checkout@v6
       - name: print welcome message
         run: echo "Hello GitHub Actions"
       - name: Display the current user
@@ -17,3 +19,5 @@ jobs:
         run: pwd
       - name: 	List files in the working directory
         run: ls -la
+      - name: display contents
+        run: cat README.MD
