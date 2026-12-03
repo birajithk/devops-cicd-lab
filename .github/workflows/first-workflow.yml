@@ -27,12 +27,41 @@ jobs:
     needs: environment-check
     runs-on: ubuntu-latest
     steps:
+      - name: checkout source code
+        uses: actions/checkout@v6
+      - name: setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: install build tool
+        run: python -m pip install build
       - name: build application
-        run: echo "Building application"
+        run: python -m build
+      - name: upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: calculator-package
+          path: dist/
+          retention-days: 7
+          if-no-files-found:  error
+
 
   publish:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: publish application
-        run: echo "Publishing application"
+      - name: download artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: calculator-package
+          path: downloaded-package/
+      - name: inspect downloaded files
+        run: ls -lh downloaded-package/
+      - name: setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: install built package
+        run: python -m pip install downloaded-package/*.whl
+      - name: verify application
+        run: python -c "from app import add; assert add(2, 3) == 5; print('Package verification passed')"
