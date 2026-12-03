@@ -1,0 +1,19 @@
+name: First CI Workflow
+
+on: push
+
+jobs:
+  environment-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: print welcome message
+        run: echo "Hello GitHub Actions"
+      - name: Display the current user
+        run: whoami
+      - name: Display the operating system
+        run: uname -a
+      - name: Display the current working directory
+        run: pwd
+      - name: 	List files in the working directory
+        run: ls -la
