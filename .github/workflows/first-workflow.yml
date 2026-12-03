@@ -25,12 +25,14 @@ jobs:
         run: cat README.md
   
   build:
+    needs: environment-check
     runs-on: ubuntu-latest
     steps:
       - name: build application
         run: echo "Building application"
 
   publish:
+    needs: build
     runs-on: ubuntu-latest
     steps:
       - name: publish application
