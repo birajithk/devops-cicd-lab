@@ -118,9 +118,9 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: calculator-image
-          path: .
+          path: downloaded-image/
       - name: Load Docker image
-        run: docker load -i calculator-image.tar
+        run: docker load -i downloaded-image/calculator-image.tar
       - name: Verify image
         run: docker images
       - name: Login to GitHub Container Registry
