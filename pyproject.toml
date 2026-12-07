@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devops-calculator"
+version = "1.0.0"
+description = "Calculator application for CI/CD learning"
+requires-python = ">=3.12"
+
+[tool.setuptools]
+py-modules = ["app"]
