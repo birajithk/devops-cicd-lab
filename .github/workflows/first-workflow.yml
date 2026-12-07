@@ -116,6 +116,9 @@ jobs:
     steps:
       - name: Download image artifact
         uses: actions/download-artifact@v8
+        with:
+          name: calculator-image
+          path: .
       - name: Load Docker image
         run: docker load -i calculator-image.tar
       - name: Verify image
