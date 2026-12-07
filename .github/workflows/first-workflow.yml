@@ -82,7 +82,7 @@ jobs:
           context: .
           file: ./Dockerfile
           tags: devops-calculator:1.0.0
-          load: true
+          load: false
           push: false
       - name: List Docker images
         run: docker images
