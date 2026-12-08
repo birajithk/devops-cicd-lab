@@ -95,13 +95,13 @@ jobs:
       - name: List Docker images
         run: docker images
       - name: Run container
-        run: docker run --rm $"IMAGE_NAME":$"LOCAL_IMAGE_TAG"
+        run: docker run --rm "${IMAGE_NAME}:${LOCAL_IMAGE_TAG}"
       - name: Verify container functionality
-        run: docker run --rm $"IMAGE_NAME":$"LOCAL_IMAGE_TAG" python -c "from app import add; assert add(2, 3) == 5; print('Container verification passed')"
+        run: docker run --rm "${IMAGE_NAME}:${LOCAL_IMAGE_TAG}" python -c "from app import add; assert add(2, 3) == 5; print('Container verification passed')"
       
       - name: Export Docker Image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: docker save -o calculator-image.tar $"IMAGE_NAME":$"LOCAL_IMAGE_TAG"
+        run: docker save -o calculator-image.tar "${IMAGE_NAME}:${LOCAL_IMAGE_TAG}"
       - name: Upload image artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v7
@@ -135,7 +135,7 @@ jobs:
           echo "$GHCR_TOKEN" | docker login "$REGISTRY" \
             -u "${{ github.actor }}" --password-stdin
       - name: Tag image
-        run: docker tag $"IMAGE_NAME":$"LOCAL_IMAGE_TAG"  "$REGISTRY"/birajithk/$"IMAGE_NAME":$GITHUB_SHA
+        run: docker tag "${IMAGE_NAME}:${LOCAL_IMAGE_TAG}"  "$REGISTRY"/birajithk/$"IMAGE_NAME":$GITHUB_SHA
       - name: Push image
         run: docker push "$REGISTRY"/birajithk/$"IMAGE_NAME":$GITHUB_SHA
       - name: Verify secret availability
