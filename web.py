@@ -12,8 +12,8 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/":
             response = {
                 "application": "DevOps Calculator",
-                "version": "1.0.0",
-                "result": add(2, 3)
+                "version": "2.0.0",
+                "result": add(10, 20)
             }
 
         else:
