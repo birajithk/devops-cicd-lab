@@ -138,13 +138,3 @@ jobs:
         run: docker tag "${IMAGE_NAME}:${LOCAL_IMAGE_TAG}"  "$REGISTRY"/birajithk/"${IMAGE_NAME}":$GITHUB_SHA
       - name: Push image
         run: docker push "$REGISTRY"/birajithk/"${IMAGE_NAME}":$GITHUB_SHA
-      - name: Verify secret availability
-        env:
-          LAB_SECRET: ${{ secrets.LAB_SECRET }}
-        run: |
-          if [ -z "$LAB_SECRET" ]; then
-            echo "Secret is missing"
-            exit 1
-          else
-            echo "Secret is available"
-          fi
