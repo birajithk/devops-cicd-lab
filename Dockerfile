@@ -6,4 +6,4 @@ COPY app.py web.py /app/
 
 EXPOSE 8080
 
-CMD [ "python", "web.pycalculator-web" ]
+CMD [ "python", "web.py" ]
