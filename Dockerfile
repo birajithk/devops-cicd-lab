@@ -2,6 +2,8 @@ FROM python:3.12-slim
 
 WORKDIR /app
 
-COPY app.py /app/
+COPY app.py web.py /app/
 
-CMD [ "python", "-c", "from app import add; print(add(2, 3))" ]
+EXPOSE 8080
+
+CMD [ "python", "web.pycalculator-web" ]

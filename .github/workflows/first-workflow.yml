@@ -94,11 +94,23 @@ jobs:
           push: false
       - name: List Docker images
         run: docker images
-      - name: Run container
-        run: docker run --rm "${IMAGE_NAME}:${LOCAL_IMAGE_TAG}"
-      - name: Verify container functionality
-        run: docker run --rm "${IMAGE_NAME}:${LOCAL_IMAGE_TAG}" python -c "from app import add; assert add(2, 3) == 5; print('Container verification passed')"
-      
+      - name: Container smoke test
+        run: |
+          docker run -d --rm \
+            --name calculator-ci \
+            -p 127.0.0.1:8080:8080 \
+            "${IMAGE_NAME}:${LOCAL_IMAGE_TAG}"
+
+          trap 'docker stop calculator-ci || true' EXIT
+
+          curl --fail --retry 10 --retry-delay 1 \
+            --retry-connrefused \
+            http://localhost:8080/health
+
+          curl --fail http://localhost:8080/
+
+          echo "Container verification passed"
+            
       - name: Export Docker Image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: docker save -o calculator-image.tar "${IMAGE_NAME}:${LOCAL_IMAGE_TAG}"
