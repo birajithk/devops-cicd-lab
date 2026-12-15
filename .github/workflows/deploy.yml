@@ -1,0 +1,69 @@
+name: Application Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Git commit SHA of application image"
+        required: true
+        type: string
+
+      target_environment:
+        description: "Deployment environment"
+        required: true
+        type: choice
+        options:
+          - development
+          - production
+
+permissions:
+  contents: read
+ 
+jobs:
+  validate-image:
+    runs-on: ubuntu-latest
+
+    env:
+      IMAGE_TAG: ${{ inputs.image_tag }}
+      REGISTRY: ${{ vars.REGISTRY }}
+      IMAGE_NAME: ${{ vars.IMAGE_NAME }}
+
+    steps:
+      - name: validate image tag
+        run: |
+          if [[ ! "$IMAGE_TAG" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Invalid image tag"
+            exit 1
+          fi
+          echo "Valid image tag"
+      - name: pull selected image
+        run: |
+          docker pull "$REGISTRY/birajithk/$IMAGE_NAME:$IMAGE_TAG"
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: validate-image
+
+    environment: ${{ inputs.target_environment }}
+
+    env:
+      TARGET_ENVIRONMENT: ${{ inputs.target_environment }}
+      IMAGE_TAG: ${{ inputs.image_tag }}
+      NAMESPACE: ${{ vars.NAMESPACE }}
+      REPLICAS: ${{ vars.REPLICAS }}
+
+    steps:
+      - name: Display deployment target
+        run: echo "Deployment environment is $TARGET_ENVIRONMENT"
+
+      - name: Display image version
+        run: echo "Image tag is $IMAGE_TAG"
+
+      - name: Display namespace
+        run: echo "Namespace is $NAMESPACE"
+
+      - name: Display replica count
+        run: echo "Replica count is $REPLICAS"
+
+      - name: Simulate deployment
+        run: echo "Simulated deployment successful"
